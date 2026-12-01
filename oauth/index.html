@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>VÉRIF — autorisation</title>
+<style>
+:root{--bg:#0b0b0d;--fg:#f4f4f2;--mut:#a7a7a3;--acc:#ffd400}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 -apple-system,Helvetica,Arial,sans-serif}
+main{max-width:720px;margin:0 auto;padding:56px 20px}h1{font-size:28px;margin:0 0 12px}
+code{display:block;background:#1a1a1f;padding:14px;border-radius:8px;word-break:break-all;font-size:15px;margin:12px 0}
+button{background:var(--acc);border:0;border-radius:8px;padding:10px 16px;font-size:16px;cursor:pointer}.mut{color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<h1>Autorisation reçue</h1>
+<p id="msg" class="mut">Lecture de l'adresse…</p>
+<code id="code"></code>
+<button id="copy" hidden>Copier le code</button>
+<p class="mut">Cette page ne transmet rien : le code reste dans votre navigateur. Collez-le dans le script d'autorisation sur votre ordinateur, puis fermez cet onglet.</p>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search), code=q.get("code"), err=q.get("error");
+  var m=document.getElementById("msg"), c=document.getElementById("code"), b=document.getElementById("copy");
+  if(err){m.textContent="Refus ou erreur : "+err+(q.get("error_description")?" — "+q.get("error_description"):"");return;}
+  if(!code){m.textContent="Aucun code dans l'adresse.";return;}
+  m.textContent="Code d'autorisation (usage unique, expire en quelques minutes) :";
+  c.textContent=code; b.hidden=false;
+  b.onclick=function(){navigator.clipboard.writeText(code).then(function(){b.textContent="Copié ✓";});};
+})();
+</script>
+</main>
+</body>
+</html>
